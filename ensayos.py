@@ -175,7 +175,7 @@ def main():
     parser.add_argument("--csv", type=Path, required=True,
                         help="CSV que está guardando el programa de los sensores")
     parser.add_argument("--sesion", required=True, choices=sorted(PLAN))
-    parser.add_argument("--responsable", default="Francisco Tassara")
+    parser.add_argument("--responsable", help="nombre de quien hace los ensayos (si falta, se pregunta)")
     parser.add_argument("--bitacora", type=Path,
                         help="por defecto, bitacora_ensayos.csv en la carpeta del CSV de sensores")
     args = parser.parse_args()
@@ -188,6 +188,8 @@ def main():
         return
     print(f"Sesión {args.sesion}: {len(plan)} ensayos, {hechos} ya hechos. Bitácora: {bitacora}")
     revisar_csv(args.csv)
+    while not args.responsable:
+        args.responsable = input("Tu nombre (queda anotado en la bitácora): ").strip().replace(",", " ")
 
     try:
         for n, etiqueta in enumerate(plan[hechos:], start=hechos + 1):
