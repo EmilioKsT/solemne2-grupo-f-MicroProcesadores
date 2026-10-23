@@ -165,7 +165,9 @@ Las versiones de `requirements.txt` tienen wheels para Python 3.11 en aarch64
 Actions → *Run workflow*:
 
 1. Corre en el runner **self-hosted** (on-premise).
-2. Instala `requirements.txt` sobre Python 3.11.
+2. Prepara Python: en Windows/Mac, `setup-python` 3.11; en Linux, un venv con
+   el `python3` del sistema (`setup-python` no trae binarios para todas las
+   versiones de Ubuntu). Luego instala `requirements.txt`.
 3. Ejecuta `python train.py`; las métricas de validación quedan en el log del paso *Train model*.
 4. Si existe `data/ensayos/bitacora_ensayos.csv`, ejecuta `python evaluate.py`.
 5. Sube `outputs/` como artifact `modelo-y-resultados`.

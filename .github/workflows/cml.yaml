@@ -13,9 +13,18 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Setup Python
+        if: runner.os != 'Linux'
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+
+      # setup-python solo trae binarios para algunas versiones de Ubuntu
+      # (no 25.10); en Linux se usa un venv con el python3 del sistema
+      - name: Setup Python (Linux, venv)
+        if: runner.os == 'Linux'
+        run: |
+          python3 -m venv .venv
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
 
       - name: Install dependencies
         run: |
