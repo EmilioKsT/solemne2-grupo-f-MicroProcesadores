@@ -25,7 +25,7 @@ from features import FEATURES, MIN_FILAS, cargar_csv, construir_ventanas, limpia
 
 # --- Parámetros (se cambian en la demo de PR) ---
 VENTANA_S = 20
-PERCENTIL_UMBRAL = 95
+PERCENTIL_UMBRAL = 97
 N_ESTIMATORS = 200
 RANDOM_STATE = 42
 INICIO_VALIDACION = "2026-10-21"
