@@ -218,3 +218,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Proyecto Grupo F
+.venv/
+outputs/
+__pycache__/
+GUIA_ML.md
